@@ -1,10 +1,13 @@
 export interface Team {
   id: string;
   name: string;
-  coach: string;
-  founded: string;
+  logo_url?: string;
+  coach?: string;         // <-- Add '?' to make optional
+  founded?: string | number; // <-- Add '?' to make optional (keep existing type)
+  founded_year?: number;
+  description?: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
 }
 
 export interface Player {
@@ -60,14 +63,3 @@ export interface PointsTable {
   updated_at: string;
 }
 
-export interface Team {
-  id: string;
-  name: string;
-  logo_url?: string;
-  coach?: string;         // <-- Add '?' to make optional
-  founded?: string | number; // <-- Add '?' to make optional (keep existing type)
-  founded_year?: number;
-  description?: string;
-  created_at: string;
-  updated_at?: string;
-}
