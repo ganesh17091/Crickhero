@@ -64,6 +64,8 @@ export interface Team {
   id: string;
   name: string;
   logo_url?: string;
+  coach?: string;         // <-- Add '?' to make optional
+  founded?: string | number; // <-- Add '?' to make optional (keep existing type)
   founded_year?: number;
   description?: string;
   created_at: string;
