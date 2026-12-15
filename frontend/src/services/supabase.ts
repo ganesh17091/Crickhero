@@ -1,4 +1,4 @@
-import { supabase } from '../../supabase.config';
+import { supabase } from '../lib/supabaseClient';
 import { Team, Player, Venue, Tournament, Match, PointsTable } from '../types';
 
 // Generic Supabase service functions
