@@ -1,0 +1,12 @@
+# Render CI/CD configuration file
+# This file defines how Render should build and deploy your application
+
+services:
+  - type: web
+    name: crickhero-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    repo: https://github.com/your-username/crickhero.git
+    autoDeploy: true
+    branch: main
+    rootDir: frontend
