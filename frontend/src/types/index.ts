@@ -59,3 +59,13 @@ export interface PointsTable {
   created_at: string;
   updated_at: string;
 }
+
+export interface Team {
+  id: string;
+  name: string;
+  logo_url?: string;
+  founded_year?: number;
+  description?: string;
+  created_at: string;
+  updated_at?: string;
+}
