@@ -94,6 +94,13 @@ const TeamsPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const teamPayload = {
+      name: formData.name,
+      logo_url: formData.logo_url,
+      founded_year: formData.founded_year ? Number(formData.founded_year) : undefined,
+      description: formData.description
+    };
+
     try {
       // In a real app, this would be an actual API call
       if (editingTeam) {
@@ -101,26 +108,28 @@ const TeamsPage: React.FC = () => {
         // await fetch(`/api/teams/${editingTeam.id}`, {
         //   method: 'PUT',
         //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(formData)
+        //   body: JSON.stringify(teamPayload)
         // });
 
         // Mock update
         setTeams(teams.map(team =>
-          team.id === editingTeam.id ? { ...team, ...formData } : team
+          team.id === editingTeam.id
+            ? { ...team, ...teamPayload, updated_at: new Date().toISOString() }
+            : team
         ));
       } else {
         // Create new team
         // const response = await fetch('/api/teams', {
         //   method: 'POST',
         //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(formData)
+        //   body: JSON.stringify(teamPayload)
         // });
         // const newTeam = await response.json();
 
         // Mock creation
         const newTeam: Team = {
           id: (teams.length + 1).toString(),
-          ...formData,
+          ...teamPayload,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString()
         };
@@ -235,7 +244,7 @@ const TeamsPage: React.FC = () => {
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   />
@@ -246,7 +255,7 @@ const TeamsPage: React.FC = () => {
                   <input
                     type="number"
                     value={formData.founded_year}
-                    onChange={(e) => setFormData({...formData, founded_year: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, founded_year: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
@@ -255,7 +264,7 @@ const TeamsPage: React.FC = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
                   <textarea
                     value={formData.description}
-                    onChange={(e) => setFormData({...formData, description: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     rows={3}
                   />
