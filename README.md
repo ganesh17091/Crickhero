@@ -2,6 +2,11 @@
 
 A comprehensive cricket management platform with admin dashboard built with Next.js, TypeScript, and Tailwind CSS.
 
+[![GitHub](https://img.shields.io/github/repo-size/ganesh17091/Crickhero)](https://github.com/ganesh17091/Crickhero)
+[![License](https://img.shields.io/github/license/ganesh17091/Crickhero)](https://github.com/ganesh17091/Crickhero/blob/main/LICENSE)
+
+Repository: [https://github.com/ganesh17091/Crickhero](https://github.com/ganesh17091/Crickhero)
+
 ## Project Overview
 
 CrickHero is a full-featured cricket management platform that allows administrators to manage teams, players, venues, tournaments, matches, and points tables. The platform features a responsive admin dashboard with authentication and a complete CRUD system for all cricket-related data.
