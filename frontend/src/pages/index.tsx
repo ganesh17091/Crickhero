@@ -1,9 +1,10 @@
 import type { NextPage } from 'next';
 import Head from 'next/head';
+import Layout from '../components/Layout';
 
 const Home: NextPage = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <Layout title="CrickHero - Cricket Management Platform">
       <Head>
         <title>CrickHero - Cricket Management Platform</title>
         <meta name="description" content="Manage cricket teams, players, venues, tournaments and matches" />
@@ -15,7 +16,7 @@ const Home: NextPage = () => {
           A comprehensive cricket management platform
         </p>
       </main>
-    </div>
+    </Layout>
   );
 };
 
