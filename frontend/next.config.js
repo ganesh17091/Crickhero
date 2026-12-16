@@ -2,9 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  experimental: {
-    appDir: true,
-  },
+  // Remove appDir experimental flag for better compatibility
+  // experimental: {
+  //   appDir: true,
+  // },
 }
 
 module.exports = nextConfig
